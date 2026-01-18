@@ -1,0 +1,7 @@
+{
+  "name": "Super Kids Games",
+  "description": "A set of eight colorful educational games for children aged 4-8, supporting learning of counting, reading, logic, and observation.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
