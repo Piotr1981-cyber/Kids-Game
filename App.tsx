@@ -4,6 +4,7 @@ import { GAMES, UI_STRINGS } from './constants';
 import { GameType, Language } from './types';
 import { GoogleGenAI } from "@google/genai";
 import confetti from 'canvas-confetti';
+import { Analytics } from '@vercel/analytics/react';
 
 import MemoryGame from './games/MemoryGame';
 import MathGame from './games/MathGame';
@@ -201,6 +202,7 @@ const App: React.FC = () => {
            </div>
         </div>
       )}
+      <Analytics />
     </div>
   );
 };
