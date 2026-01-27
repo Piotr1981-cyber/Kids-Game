@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { GAMES, UI_STRINGS } from './constants';
+import { GAMES, UI_STRINGS, GEMINI_MODEL } from './constants';
 import { GameType, Language, BillingInfo } from './types';
 import { GoogleGenAI } from "@google/genai";
 import confetti from 'canvas-confetti';
@@ -103,7 +103,7 @@ const App: React.FC = () => {
     try {
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       const prompt = `Kid won ${gameName}. 2-3 joyful words in ${lang}. NO JSON, JUST STRING.`;
-      const response = await ai.models.generateContent({ model: 'gemini-3-flash-preview', contents: prompt });
+      const response = await ai.models.generateContent({ model: GEMINI_MODEL, contents: prompt });
       const message = response.text?.trim() || "Super! 🌟";
       speakAndShow(message);
     } catch {
@@ -125,7 +125,7 @@ const App: React.FC = () => {
       const apiKey = process.env.API_KEY;
       const info: BillingInfo = {
         apiKeyPresent: !!apiKey,
-        model: 'gemini-3-flash-preview'
+        model: GEMINI_MODEL
       };
       setBillingInfo(info);
       setShowBilling(true);

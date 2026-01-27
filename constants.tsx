@@ -63,6 +63,8 @@ export const GAMES: GameInfo[] = [
 export const FRUITS = ['🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🫐', '🍒'];
 export const ANIMALS = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯'];
 
+export const GEMINI_MODEL = 'gemini-2.0-flash-exp';
+
 export const COLORS = {
   en: { '🔴': 'Red', '🔵': 'Blue', '🟢': 'Green', '🟡': 'Yellow', '🟣': 'Purple', '🟠': 'Orange' },
   pl: { '🔴': 'Czerwony', '🔵': 'Niebieski', '🟢': 'Zielony', '🟡': 'Żółty', '🟣': 'Fioletowy', '🟠': 'Pomarańczowy' }
