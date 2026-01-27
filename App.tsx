@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { GAMES, UI_STRINGS } from './constants';
-import { GameType, Language } from './types';
+import { GameType, Language, BillingInfo } from './types';
 import { GoogleGenAI } from "@google/genai";
 import confetti from 'canvas-confetti';
 
@@ -66,6 +66,8 @@ const App: React.FC = () => {
   const [lang, setLang] = useState<Language>('pl');
   const [isMuted, setIsMuted] = useState(() => localStorage.getItem('super_kids_muted') === 'true');
   const [aiMessage, setAiMessage] = useState<string | null>(null);
+  const [showBilling, setShowBilling] = useState(false);
+  const [billingInfo, setBillingInfo] = useState<BillingInfo | null>(null);
 
   const t = UI_STRINGS[lang];
 
@@ -118,6 +120,24 @@ const App: React.FC = () => {
     setTimeout(() => setAiMessage(null), 3000);
   };
 
+  const checkBillingInfo = async () => {
+    try {
+      const apiKey = process.env.API_KEY;
+      const info: BillingInfo = {
+        apiKeyPresent: !!apiKey,
+        model: 'gemini-3-flash-preview'
+      };
+      setBillingInfo(info);
+      setShowBilling(true);
+    } catch (error) {
+      setBillingInfo({
+        apiKeyPresent: false,
+        error: t.billingError
+      });
+      setShowBilling(true);
+    }
+  };
+
   const handleGameComplete = (points: number = 10) => {
     setScore(s => s + points);
     sounds.win();
@@ -156,6 +176,9 @@ const App: React.FC = () => {
         </div>
         
         <div className="flex items-center gap-2">
+          <button onClick={() => { sounds.click(); checkBillingInfo(); }} className="p-2 text-sky-500" title={t.billingTitle}>
+            💳
+          </button>
           <button onClick={() => { sounds.click(); setIsMuted(!isMuted); }} className="p-2 text-sky-500">
             {isMuted ? '🔇' : '🔊'}
           </button>
@@ -199,6 +222,42 @@ const App: React.FC = () => {
            <div className="bg-white border-2 border-sky-400 p-3 rounded-2xl shadow-2xl">
              <p className="font-kids text-xs text-sky-700">🤖 {aiMessage}</p>
            </div>
+        </div>
+      )}
+
+      {showBilling && billingInfo && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-[200] flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full">
+            <h2 className="text-xl font-kids text-sky-600 mb-4">💳 {t.billingTitle}</h2>
+            <div className="space-y-3">
+              {billingInfo.error ? (
+                <p className="text-red-500 text-sm">{billingInfo.error}</p>
+              ) : (
+                <>
+                  <div className="bg-sky-50 p-3 rounded-lg">
+                    <p className="text-xs text-slate-600 mb-1">{t.billingModel}:</p>
+                    <p className="font-bold text-sky-700">{billingInfo.model}</p>
+                  </div>
+                  <div className="bg-sky-50 p-3 rounded-lg">
+                    <p className="text-xs text-slate-600 mb-1">{t.billingApiKey}:</p>
+                    <p className="font-bold text-sky-700">
+                      {billingInfo.apiKeyPresent ? (
+                        <span className="text-green-600">✅ {t.billingApiKeyPresent}</span>
+                      ) : (
+                        <span className="text-red-600">❌ {t.billingApiKeyMissing}</span>
+                      )}
+                    </p>
+                  </div>
+                </>
+              )}
+            </div>
+            <button 
+              onClick={() => { sounds.click(); setShowBilling(false); }}
+              className="mt-4 w-full bg-sky-500 text-white py-2 px-4 rounded-lg font-bold hover:bg-sky-600 transition-colors"
+            >
+              {t.billingClose}
+            </button>
+          </div>
         </div>
       )}
     </div>

@@ -83,7 +83,14 @@ export const UI_STRINGS = {
     word: 'WORD',
     correct: 'GREAT!',
     wrong: 'TRY AGAIN!',
-    backToMenu: 'BACK TO MENU'
+    backToMenu: 'BACK TO MENU',
+    billingTitle: 'API Information',
+    billingModel: 'Model',
+    billingApiKey: 'API Key Status',
+    billingApiKeyPresent: 'Configured',
+    billingApiKeyMissing: 'Not configured',
+    billingClose: 'Close',
+    billingError: 'Error checking information'
   },
   pl: {
     points: 'punktów',
@@ -99,6 +106,13 @@ export const UI_STRINGS = {
     word: 'SŁOWO',
     correct: 'SUPER!',
     wrong: 'SPRÓBUJ JESZCZE RAZ!',
-    backToMenu: 'WRÓĆ DO MENU'
+    backToMenu: 'WRÓĆ DO MENU',
+    billingTitle: 'Informacje o API',
+    billingModel: 'Model',
+    billingApiKey: 'Status klucza API',
+    billingApiKeyPresent: 'Skonfigurowany',
+    billingApiKeyMissing: 'Nie skonfigurowany',
+    billingClose: 'Zamknij',
+    billingError: 'Błąd podczas sprawdzania informacji'
   }
 };
