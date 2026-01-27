@@ -31,3 +31,9 @@ export interface GameProps {
   onComplete: () => void;
   onExit?: () => void;
 }
+
+export interface BillingInfo {
+  model?: string;
+  apiKeyPresent: boolean;
+  error?: string;
+}
